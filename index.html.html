@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday, Sophia! 🎂</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;font-family:"Segoe UI",system-ui,sans-serif;color:#fff;background:#1a1040}
+body{background:radial-gradient(circle at 20% 10%,#ff6fb5 0,transparent 40%),radial-gradient(circle at 85% 90%,#6c5ce7 0,transparent 45%),#1a1040}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.fl{position:absolute;bottom:-60px;font-size:28px;animation:up linear forwards;opacity:.8}
+@keyframes up{to{transform:translateY(-115vh) rotate(25deg)}}
+.slide{position:absolute;inset:0;padding:22px 18px 90px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;pointer-events:none;transform:translateX(60px) scale(.96);transition:.6s;overflow-y:auto;z-index:1}
+.slide.on{opacity:1;pointer-events:auto;transform:none}
+.slide.out{transform:translateX(-60px) scale(.96)}
+h1{font-size:clamp(34px,9vw,68px);line-height:1.05;text-shadow:0 4px 0 #0004}
+h1 span{display:inline-block;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-4deg)}}
+h2{font-size:clamp(24px,6vw,38px);margin-bottom:14px}
+p.sub{max-width:480px;margin:14px auto;font-size:17px;opacity:.95}
+.cake{font-size:90px;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 8px 10px #0005)}
+.balloons{font-size:46px;letter-spacing:8px}
+.balloons span{display:inline-block;animation:bob 3s ease-in-out infinite}
+.balloons span:nth-child(2){animation-delay:.5s}.balloons span:nth-child(3){animation-delay:1s}.balloons span:nth-child(4){animation-delay:1.5s}
+/* case file */
+.board{display:grid;gap:12px;max-width:560px;width:100%}
+.ev{background:#fff8dc;color:#2b2b2b;border-radius:6px;padding:12px 14px 12px 16px;text-align:left;font-size:15px;position:relative;box-shadow:0 6px 14px #0005;border-left:5px solid #e63946;cursor:pointer;transition:.3s;transform:rotate(var(--r))}
+.ev:hover{transform:rotate(0) scale(1.03)}
+.ev b{display:block;font-size:11px;letter-spacing:2px;color:#e63946;margin-bottom:3px}
+.ev::after{content:"📌";position:absolute;top:-10px;right:10px}
+.stamp{margin-top:14px;font-weight:900;color:#ff4d5e;border:4px solid #ff4d5e;padding:4px 14px;border-radius:8px;transform:rotate(-6deg);font-size:20px;background:#0003}
+/* chat */
+.call{background:#2b2d42;border-radius:18px;width:100%;max-width:520px;padding:14px;box-shadow:0 10px 30px #0006}
+.bar{font-size:13px;opacity:.8;margin-bottom:8px;text-align:left}.bar i{color:#4ade80;font-style:normal}
+#chat{display:flex;flex-direction:column;gap:8px;min-height:300px;text-align:left}
+.m{max-width:85%;padding:8px 12px;border-radius:14px;font-size:14.5px;animation:pop .35s ease-out}
+.m small{display:block;font-size:11px;font-weight:700;opacity:.75;margin-bottom:2px}
+.m.o{background:#3d405b;align-self:flex-start}.m.s{background:#ff6fb5;align-self:flex-end;color:#2b0a1e}
+.m.sys{align-self:center;background:none;font-size:12px;opacity:.7;font-style:italic}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.9)}}
+/* wishes */
+.wl{display:grid;gap:10px;max-width:520px;width:100%}
+.w{background:#ffffff22;backdrop-filter:blur(6px);border:1px solid #fff4;border-radius:14px;padding:12px 14px;text-align:left;font-size:16px;opacity:0;transform:translateX(-30px);transition:.5s}
+.on .w{opacity:1;transform:none}
+.on .w:nth-child(2){transition-delay:.25s}.on .w:nth-child(3){transition-delay:.5s}.on .w:nth-child(4){transition-delay:.75s}
+/* license */
+.lic{width:100%;max-width:420px;border-radius:18px;padding:16px;background:linear-gradient(135deg,#ffe66d,#ff9f43 45%,#ff6fb5);color:#2b1a3d;text-align:left;box-shadow:0 14px 34px #0007;position:relative;overflow:hidden}
+.lic::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,#fff6 50%,transparent 60%);animation:shine 3s infinite}
+@keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.lic h3{font-size:13px;letter-spacing:3px}.lic h4{font-size:24px;margin:2px 0 10px}
+.row{display:flex;gap:12px}.photo{width:84px;height:104px;border-radius:10px;background:#fff8;display:grid;place-items:center;font-size:44px;flex:none}
+.lic dl{font-size:13px;line-height:1.5}.lic dt{display:inline;font-weight:800}.lic dd{display:inline;margin:0}.lic dd::after{content:"";display:block}
+.lic ul{margin:10px 0 0 18px;font-size:13px;line-height:1.5}
+.sig{margin-top:8px;font-family:cursive;font-size:20px}
+.ap{position:absolute;right:12px;bottom:12px;border:3px solid #16a34a;color:#16a34a;font-weight:900;padding:2px 10px;border-radius:6px;transform:rotate(-12deg) scale(3);opacity:0;font-size:18px}
+.on .ap{animation:st .5s 1s forwards}@keyframes st{to{transform:rotate(-12deg) scale(1);opacity:1}}
+/* gift */
+.gift{font-size:100px;cursor:pointer;background:none;border:0;animation:bob 1.6s infinite;filter:drop-shadow(0 8px 10px #0005)}
+#msg{max-width:480px;font-size:18px;line-height:1.5;min-height:120px;opacity:0;transition:1s}
+#msg.show{opacity:1}
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:10px;z-index:5}
+button.next{font:700 17px inherit;font-family:inherit;border:0;border-radius:999px;padding:12px 30px;background:#fff;color:#6c2bd9;cursor:pointer;box-shadow:0 6px 0 #0004;transition:.15s}
+button.next:active{transform:translateY(4px);box-shadow:0 2px 0 #0004}
+.dots{display:flex;gap:7px}.dots i{width:9px;height:9px;border-radius:50%;background:#fff5;transition:.3s}.dots i.on{background:#fff;transform:scale(1.4)}
+.conf{position:fixed;top:-10px;width:9px;height:14px;z-index:9;animation:fall 2.6s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style></head><body>
+<div id="fx"></div>
+
+<section class="slide on">
+ <div class="balloons"><span>🎈</span><span>🎉</span><span>🎈</span><span>🎊</span></div>
+ <div class="cake">🎂</div>
+ <h1 id="title"></h1>
+ <p class="sub">Welcome to a totally official birthday server built entirely in your honour. Please keep all creepers, lava and loose TNT outside the card at all times.</p>
+</section>
+
+<section class="slide">
+ <h2>🕵️ Sophia’s Case File</h2>
+ <div class="board">
+  <div class="ev" style="--r:-1.2deg"><b>EXHIBIT A</b>Announced “I have a master plan” in survival mode. The plan was a dirt house. It was a very nice dirt house.</div>
+  <div class="ev" style="--r:1deg"><b>EXHIBIT B</b>Calmly said “I’m not angry, I’m just disappointed in gravity” after falling into the same ravine three times.</div>
+  <div class="ev" style="--r:-.6deg"><b>EXHIBIT C</b>Whispered “this is the end” at half a heart. Found a golden apple 0.4 seconds later. Humanity was spared.</div>
+  <div class="ev" style="--r:1.2deg"><b>EXHIBIT D</b>Gave a heartfelt speech to a sheep. The sheep still hasn’t responded.</div>
+  <div class="ev" style="--r:-1deg"><b>EXHIBIT E</b>Jumped off a cliff with the mace, screamed “elariyum adipen!” and landed a critical hit on the entire server.</div>
+ </div>
+ <div class="stamp">VERDICT: BEST SERVER BUDDY</div>
+</section>
+
+<section class="slide">
+ <h2>🎧 Minecraft Voice Chat</h2>
+ <div class="call"><div class="bar"><i>●</i> 2 in call · definitely not recording this</div><div id="chat"></div></div>
+</section>
+
+<section class="slide">
+ <h2>🎁 Birthday Wishes</h2>
+ <div class="wl">
+  <div class="w">⛏️ May every cave be full of diamonds and zero creepers.</div>
+  <div class="w">🍿 May every snack bag be full and no one ask to share.</div>
+  <div class="w">🍀 May luck show up for every rare drop, and may every mace smash land a perfect crit.</div>
+  <div class="w">😄 And most of all, may this year be genuinely, stupidly happy.</div>
+ </div>
+</section>
+
+<section class="slide">
+ <h2>🪪 Official Birthday License</h2>
+ <div class="lic">
+  <h3>KINGDOM OF THE OVERWORLD</h3><h4>BIRTHDAY LICENSE</h4>
+  <div class="row"><div class="photo">😎</div>
+   <dl><dt>Name:</dt> <dd>Mace Sophie</dd><dt>Age:</dt> <dd>17</dd><dt>Class:</dt> <dd>Mace Master</dd><dt>License No:</dt> <dd>GG-0017-WP</dd><dt>Valid:</dt> <dd>All year, keepInventory ON</dd></dl></div>
+  <ul><li>Right to the first slice of cake</li><li>Unlimited “one more block” (terms apply)</li><li>One free “a creeper did it” excuse</li><li>Priority access to all snacks</li><li>Right to yell “elariyum adipen” at any time</li></ul>
+  <div class="sig">Signed, Shadow</div><div class="ap">APPROVED</div>
+ </div>
+</section>
+
+<section class="slide">
+ <div style="font-size:15px;opacity:.85">One last thing…</div>
+ <button class="gift" id="gift" aria-label="Open gift">🎁</button>
+ <p class="sub" id="hint">Tap the gift to open it.</p>
+ <div id="msg">Sophia, I’m really glad we met on Minecraft and it turned into a real friendship. Thanks for the laughs, the epic builds and every time you saved me from a creeper.<br>May your diamonds be plenty and your mace always land a crit.<br><br><b>Happy Birthday! 🎉</b><br>— Shadow</div>
+</section>
+
+<nav><div class="dots" id="dots"></div><button class="next" id="nx">Start →</button></nav>
+
+<script>
+var S=[].slice.call(document.querySelectorAll(".slide")),cur=0,timers=[];
+var nx=document.getElementById("nx"),dots=document.getElementById("dots"),chat=document.getElementById("chat");
+S.forEach(function(){dots.appendChild(document.createElement("i"))});
+var t=document.getElementById("title");
+"Happy Birthday, Mace Sophie!".split(" ").forEach(function(w,i){var s=document.createElement("span");s.textContent=w+" ";s.style.animationDelay=i*.2+"s";t.appendChild(s)});
+var lines=[["o","Shadow","Okay, I’m back at the base. Where are you?"],["s","Sophia","Shadow. Stay calm. I have lost the base."],["o","Shadow","You built it."],["s","Sophia","Exactly. That’s why it’s a serious situation."],["o","Shadow","Just look for the giant dirt house."],["s","Sophia","They’re ALL dirt houses."],["sys","","Sophia fell into a ravine"],["s","Sophia","I’m fine. Everything is fine. This was the plan."],["o","Shadow","Do you have your pickaxe?"],["s","Sophia","Pickaxe? No. I have the mace. Elariyum adipen."],["o","Shadow","Please don’t smash me."],["s","Sophia","...No promises."]];
+function run(){timers.forEach(clearTimeout);timers=[];chat.innerHTML="";lines.forEach(function(l,i){timers.push(setTimeout(function(){var d=document.createElement("div");d.className="m "+l[0];d.innerHTML=(l[1]?"<small>"+l[1]+"</small>":"")+l[2];chat.appendChild(d)},700+i*1300))})}
+function show(n){S[cur].classList.remove("on");S[cur].classList.add("out");var old=S[cur];setTimeout(function(){old.classList.remove("out")},650);
+ cur=n;S[n].classList.add("on");[].forEach.call(dots.children,function(d,i){d.className=i==n?"on":""});
+ nx.textContent=n==0?"Start →":n==S.length-1?"Replay ↺":"Next →";
+ if(n==2)run();if(n==4||n==0)boom();}
+function go(){show(cur==S.length-1?0:cur+1)}
+nx.onclick=go;document.addEventListener("keydown",function(e){if(e.key=="ArrowRight")go()});
+function boom(){var c=["#ff6fb5","#ffe66d","#4ade80","#60a5fa","#fff"];for(var i=0;i<60;i++){var d=document.createElement("div");d.className="conf";d.style.left=Math.random()*100+"vw";d.style.background=c[i%5];d.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(d);setTimeout(function(x){x.remove()},3400,d)}}
+document.getElementById("gift").onclick=function(){this.textContent="🎉";document.getElementById("hint").style.display="none";document.getElementById("msg").classList.add("show");boom()};
+setInterval(function(){var f=document.createElement("div");f.className="fl";f.textContent=["🎈","⛏️","💎","🍿","🟩","🎉"][Math.floor(Math.random()*6)];f.style.left=Math.random()*100+"vw";f.style.animationDuration=7+Math.random()*6+"s";document.getElementById("fx").appendChild(f);setTimeout(function(){f.remove()},14000)},700);
+show(0);
+</script></body></html>
